@@ -3,7 +3,6 @@ import torchvision
 import gymnasium
 import stable_retro
 import stable_baselines3
-import scripts
 from scripts import MarioActions
 
 menu = [
