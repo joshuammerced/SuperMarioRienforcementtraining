@@ -1,6 +1,3 @@
-#for torch make sure you go to pytorch.org to install the right CUDA version
-torch
-torchvision
 numpy
 gymnasium
 stable-baselines3
