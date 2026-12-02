@@ -11,7 +11,6 @@ menu = [
     ["RIGHT", "Y"], ["RIGHT", "B"], ["RIGHT", "Y", "B"],
     ["LEFT","Y"], ["LEFT", "B"], ["LEFT", "Y", "B"],
 ]
-
 env = stable_retro.make(game='SuperMarioWorld-Snes-v0', state='YoshiIsland1',render_mode='human')
 env = MarioActions(env,menu)
 env.reset()
