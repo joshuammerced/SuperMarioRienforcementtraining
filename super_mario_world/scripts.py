@@ -61,4 +61,8 @@ class MarioRewards(gym.Wrapper):
         if ram[0x71] == 9:
             reward = -15
             terminated = True
-        return obs, reward, terminated, truncated, info
+        if ram[0x1493] !=0:
+            reward += 255
+            terminated = True
+        #ram[0xDD5]
+        return obs, (reward)*0.1, terminated, truncated, info
