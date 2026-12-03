@@ -24,6 +24,19 @@ class MarioActions(gym.ActionWrapper):
     def action(self, a):
         return self.action_table[a]
 
+class Frameskip(gym.Wrapper):
+    def __init__(self,env,skip=6):
+        super().__init__(env)
+        self.skip = skip
+    def step(self,a):
+        total_reward = 0.0
+        for _ in range(self.skip):
+            obs,r,terminated,truncated, info = self.env.step(a)
+            total_reward += r
+            if truncated or terminated:
+                break
+        return obs,total_reward,terminated,truncated,info
+
 class MarioRewards(gym.Wrapper):
     def __init__(self,env):
         super().__init__(env)
@@ -38,13 +51,14 @@ class MarioRewards(gym.Wrapper):
         return obs, info
 
     def step(self,a):
+        obs, _, terminated, truncated, info = self.env.step(a)
         ram = self.env.unwrapped.get_ram()
-        obs, reward, terminated, truncated, info = self.env.step(a)
         x = self.get_x()
+        reward = -0.015
         if x > self.highest_x:
-            reward =  (x-self.highest_x)
+            reward +=  (x-self.highest_x)
             self.highest_x = x
         if ram[0x71] == 9:
-            reward = -5
+            reward = -15
             terminated = True
         return obs, reward, terminated, truncated, info
